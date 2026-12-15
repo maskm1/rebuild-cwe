@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rebuild the CWE – Restoring Homes After the May 16, 2025 Tornado</title>
+<style>
+:root{--bg:#faf7f2;--surface:#fff;--text:#1f2933;--muted:#5b6670;--brand:#9c3d26;--brand2:#1f4e5f;--accent:#e9a23b;--line:#e4ddd2;--hero:#1f4e5f;--hero2:#16363f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14191d;--surface:#1d252b;--text:#eceae5;--muted:#a3adb5;--brand:#e58a6e;--brand2:#7fc0d4;--accent:#f0b55a;--line:#2e3941;--hero:#1b3d49;--hero2:#0f2229}}
+:root[data-theme="dark"]{--bg:#14191d;--surface:#1d252b;--text:#eceae5;--muted:#a3adb5;--brand:#e58a6e;--brand2:#7fc0d4;--accent:#f0b55a;--line:#2e3941;--hero:#1b3d49;--hero2:#0f2229}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Georgia,"Times New Roman",serif}
+h1,h2,h3,nav,.btn,.tag,button{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--brand2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap}
+nav b{color:var(--brand);font-size:1.05rem}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--text);font-size:.92rem;font-weight:500}
+nav a:hover{color:var(--brand)}
+.hero{background:linear-gradient(135deg,var(--hero),var(--hero2));color:#fff;padding:84px 0 72px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;margin:10px 0 18px;max-width:760px}
+.hero p{max-width:640px;font-size:1.15rem;opacity:.92}
+.tag{display:inline-block;background:var(--accent);color:#1f2933;font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+.btn{display:inline-block;margin:10px 10px 0 0;padding:13px 24px;border-radius:8px;font-weight:600;text-decoration:none;background:var(--accent);color:#1f2933}
+.btn.alt{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:-40px;position:relative}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.stat strong{display:block;font:700 2rem system-ui,sans-serif;color:var(--brand)}
+.stat span{font-size:.9rem;color:var(--muted)}
+section{padding:68px 0}
+h2{font-size:clamp(1.7rem,3.5vw,2.3rem);margin:0 0 10px;color:var(--brand2)}
+.lead{color:var(--muted);max-width:720px;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+.card h3{margin:0 0 8px;font-size:1.1rem;color:var(--brand)}
+.card p{margin:0;font-size:.97rem}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:.95rem}
+.alt-bg{background:var(--surface);border-block:1px solid var(--line)}
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{display:flex;gap:18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;font:700 1rem system-ui,sans-serif;display:grid;place-items:center}
+.step h3{margin:0 0 4px;font-size:1.05rem}
+.step p{margin:0;font-size:.96rem;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px 16px;border-radius:99px;cursor:pointer;font-size:.9rem}
+.tabs button[aria-selected="true"]{background:var(--brand2);color:#fff;border-color:var(--brand2)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+.panel[hidden]{display:none}
+.calc label{display:block;font:600 .9rem system-ui,sans-serif;margin:12px 0 4px}
+.calc input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:1rem}
+.result{margin-top:16px;padding:16px;border-radius:10px;background:var(--bg);border-left:5px solid var(--accent);font-family:system-ui,sans-serif}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font:600 1rem system-ui,sans-serif}
+details p{margin:10px 0 0;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:start}
+footer{background:var(--hero2);color:#d8dee2;padding:40px 0 48px;font-size:.9rem}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>🏠 Rebuild the CWE</b>
+<ul><li><a href="#impact">Impact</a></li><li><a href="#path">Rebuild Path</a></li><li><a href="#funding">Funding</a></li><li><a href="#afford">Affordability</a></li><li><a href="#neighborhood">Neighborhood</a></li><li><a href="#faq">FAQ</a></li></ul></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="tag">HCAP Project · Central West End, St. Louis</span>
+<h1>Bringing Central West End homes back — and keeping them affordable.</h1>
+<p>On May 16, 2025, a tornado cut through St. Louis, damaging homes across the Central West End and nearby neighborhoods. This project is a homeowner-first guide to rebuilding, restoring historic character, and making sure the neighbors who lived here can stay here.</p>
+<a class="btn" href="#path">Start the rebuild path</a><a class="btn alt" href="#afford">Affordable housing plan</a>
+</div></header>
+
+<div class="wrap"><div class="stats">
+<div class="stat"><strong>May 16, 2025</strong><span>Date of the tornado</span></div>
+<div class="stat"><strong>EF3</strong><span>National Weather Service rating</span></div>
+<div class="stat"><strong>1,000s</strong><span>Of St. Louis buildings damaged*</span></div>
+<div class="stat"><strong>1 goal</strong><span>Every homeowner able to come home</span></div>
+</div></div>
+
+<section id="impact"><div class="wrap two">
+<div><h2>What happened</h2>
+<p class="lead" style="margin-bottom:16px">The tornado tore roofs from brick homes, shattered windows, toppled mature trees, and left whole blocks without power. Many Central West End homes are over a century old, so repair is about more than lumber — it is about preserving a historic neighborhood.</p>
+<p>The people hit hardest often include long-time owners on fixed incomes, landlords with small portfolios, and renters whose buildings were damaged. Recovery has to reach all of them.</p></div>
+<div class="grid" style="grid-template-columns:1fr">
+<div class="card"><h3>Why restoration is harder here</h3><ul><li>Historic brick, slate, clay-tile and wood details</li><li>Design review in historic districts</li><li>Contractor shortages after large disasters</li><li>Rising material and insurance costs</li></ul></div>
+<div class="card"><h3>Who is at risk of being left out</h3><ul><li>Underinsured or uninsured owners</li><li>Heirs without clear property title</li><li>Seniors and people with disabilities</li><li>Renters facing displacement</li></ul></div>
+</div></div></section>
+
+<section id="path" class="alt-bg"><div class="wrap">
+<h2>The homeowner rebuild path</h2>
+<p class="lead">A simple, step-by-step roadmap from the first day after damage to moving back in.</p>
+<div class="steps">
+<div class="step"><div><h3>Make it safe and stop further damage</h3><p>Tarp roofs, board windows, document everything with dated photos and video before cleanup. Keep receipts for emergency repairs.</p></div></div>
+<div class="step"><div><h3>File insurance and register for disaster aid</h3><p>Contact your insurer right away. Apply with FEMA if the area is under a federal declaration, even if you also have insurance.</p></div></div>
+<div class="step"><div><h3>Get your home professionally assessed</h3><p>City building inspectors and structural engineers determine whether a home can be repaired, needs major work, or is unsafe.</p></div></div>
+<div class="step"><div><h3>Confirm what approvals you need</h3><p>Permits come from the City of St. Louis. In historic districts, exterior work may also need review so repairs match the neighborhood’s character.</p></div></div>
+<div class="step"><div><h3>Hire a vetted contractor</h3><p>Get at least three written bids, verify licensing and insurance, never pay the full amount upfront, and beware of door-to-door storm chasers.</p></div></div>
+<div class="step"><div><h3>Rebuild, inspect, and move home</h3><p>Schedule required inspections at each phase, keep all paperwork, and update your insurance policy when finished.</p></div></div>
+</div></div></section>
+
+<section id="funding"><div class="wrap">
+<h2>Paying for the rebuild</h2>
+<p class="lead">Most families will combine several sources. Explore them in order.</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="0">Insurance</button>
+<button role="tab" aria-selected="false" data-t="1">Federal aid</button>
+<button role="tab" aria-selected="false" data-t="2">Loans</button>
+<button role="tab" aria-selected="false" data-t="3">Local &amp; nonprofit</button>
+</div>
+<div class="panel" data-p="0"><h3>Homeowners insurance</h3><p>Your first and largest source. Ask about dwelling, contents, and additional living expenses (temporary housing). Ask whether your policy covers “ordinance or law” upgrades, which matter for older homes. If you disagree with a settlement, you can request a re-inspection or appeal.</p></div>
+<div class="panel" data-p="1" hidden><h3>FEMA assistance</h3><p>When a disaster is declared, FEMA may provide help for uninsured or underinsured losses, such as home repair and temporary housing. Apply at <a href="https://www.disasterassistance.gov" target="_blank" rel="noopener">disasterassistance.gov</a>. Keep your registration number and respond quickly to document requests.</p></div>
+<div class="panel" data-p="2" hidden><h3>Low-interest disaster loans</h3><p>The U.S. Small Business Administration offers low-interest loans to homeowners and renters to repair or replace damaged property — you do not need to own a business. Applying does not obligate you to borrow. Learn more at <a href="https://www.sba.gov/funding-programs/disaster-assistance" target="_blank" rel="noopener">sba.gov</a>.</p></div>
+<div class="panel" data-p="3" hidden><h3>Local, state and nonprofit help</h3><p>Look to the City of St. Louis, neighborhood associations, faith communities, Habitat for Humanity, Rebuilding Together, the Red Cross, and community foundations for grants, volunteer labor, and case management. Calling 2-1-1 connects residents to current local programs.</p></div>
+<p class="note">Program availability and deadlines change. Always confirm current details with the official agency before applying.</p>
+</div></section>
+
+<section id="afford" class="alt-bg"><div class="wrap">
+<h2>Keeping housing affordable</h2>
+<p class="lead">A rebuilt neighborhood only works if the people who lived here can afford to return. These strategies protect long-term affordability.</p>
+<div class="grid">
+<div class="card"><h3>Repair grants &amp; forgivable loans</h3><p>Prioritize low- and moderate-income owners with grants that don’t add monthly debt.</p></div>
+<div class="card"><h3>Clear-title and heir support</h3><p>Free legal clinics to resolve title issues that block aid and permits.</p></div>
+<div class="card"><h3>Property-tax relief</h3><p>Pause or cap reassessment increases tied only to repairs for long-time owners.</p></div>
+<div class="card"><h3>Community land trust</h3><p>Keep lots and homes permanently affordable through shared ownership of the land.</p></div>
+<div class="card"><h3>Protect renters</h3><p>Incentives for landlords who keep rents stable and tenants housed during repairs.</p></div>
+<div class="card"><h3>Rebuild with local labor</h3><p>Train and hire neighborhood residents so rebuilding dollars stay in the community.</p></div>
+</div>
+
+<div class="card" style="margin-top:32px;max-width:520px"><h3>Quick repair-gap estimator</h3>
+<div class="calc">
+<label for="c1">Estimated repair cost ($)</label><input id="c1" type="number" min="0" value="80000">
+<label for="c2">Insurance payout ($)</label><input id="c2" type="number" min="0" value="45000">
+<label for="c3">Other aid or grants received ($)</label><input id="c3" type="number" min="0" value="10000">
+<div class="result" id="out" aria-live="polite"></div></div>
+<p class="note">Illustrative tool for the project only. It is not financial advice.</p></div>
+</div></section>
+
+<section id="neighborhood"><div class="wrap">
+<h2>Restoring the neighborhood</h2>
+<p class="lead">Rebuilding houses is step one. Strong blocks need trees, safe streets, and active neighbors.</p>
+<div class="grid">
+<div class="card"><h3>🌳 Tree canopy</h3><p>Replant street trees to restore shade, lower cooling bills, and bring back the block’s character.</p></div>
+<div class="card"><h3>🏛️ Historic character</h3><p>Match brick, windows, and rooflines where possible so the CWE remains recognizably itself.</p></div>
+<div class="card"><h3>🤝 Block-by-block recovery</h3><p>Neighbor check-ins, shared tool libraries, and volunteer crews for those who can’t do repairs alone.</p></div>
+<div class="card"><h3>🛡️ Storm resilience</h3><p>Hurricane clips, impact windows, and secured roofs can lower future damage and insurance costs.</p></div>
+</div></div></section>
+
+<section id="faq" class="alt-bg"><div class="wrap" style="max-width:780px">
+<h2>Frequently asked questions</h2>
+<details><summary>What if I don’t have insurance?</summary><p>Register for FEMA and SBA help if available, contact local nonprofits, and call 2-1-1. Uninsured owners are often the highest priority for volunteer rebuilding groups.</p></details>
+<details><summary>Do I need a permit to repair my roof?</summary><p>Most structural and roof work requires a City of St. Louis permit. Verify with the Building Division before work begins; licensed contractors typically pull permits for you.</p></details>
+<details><summary>Can I get help if I rent my home?</summary><p>Yes. Renters may qualify for temporary housing assistance and SBA loans for personal property, and have tenant protections under local law.</p></details>
+<details><summary>Should I sign over my insurance check to a contractor?</summary><p>Be cautious. Never sign blank forms, and be wary of anyone demanding large upfront payments or pressuring you to decide immediately.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+<p><strong>Rebuild the CWE</strong> — an HCAP school project about residential recovery in the Central West End, St. Louis, Missouri.</p>
+<p>*Replace statistics with verified figures from the National Weather Service, City of St. Louis, and local news before submitting, and cite your sources. This site is educational and not legal, financial, or insurance advice.</p>
+</div></footer>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.dataset.p!==b.dataset.t});});});
+function calc(){var c=+document.getElementById('c1').value||0,i=+document.getElementById('c2').value||0,o=+document.getElementById('c3').value||0;
+var gap=Math.max(0,c-i-o),f=function(n){return '$'+n.toLocaleString('en-US')};
+document.getElementById('out').innerHTML=gap>0?'Remaining gap: <strong>'+f(gap)+'</strong>. Explore SBA loans, grants, and nonprofit help to cover it.':'Your listed sources cover the estimated repair cost. 🎉';}
+['c1','c2','c3'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});calc();
+</script>
+</body>
+</html>
